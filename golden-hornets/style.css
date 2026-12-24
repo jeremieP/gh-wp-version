@@ -1,0 +1,16 @@
+/*
+Theme Name: Golden Hornets
+Theme URI: https://github.com/jeremieP/gh-wp-version
+Author: Golden Hornets
+Description: Thème sur mesure des Golden Hornets : en-tête et pied de page pilotés depuis WordPress, styles complets pour l'éditeur Gutenberg, compositions prêtes à remplir et galeries photos avec visionneuse.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: golden-hornets
+Tags: blog, custom-colors, custom-logo, custom-menu, editor-style, featured-images, block-patterns, block-styles, translation-ready
+*/
+
+/* Les styles se trouvent dans assets/css/. */

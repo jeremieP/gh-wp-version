@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "golden-hornets/galeries",
+	"title": "Dernières galeries",
+	"category": "theme",
+	"icon": "format-gallery",
+	"description": "Affiche automatiquement les dernières galeries photos.",
+	"keywords": [ "photos", "images", "albums" ],
+	"textdomain": "golden-hornets",
+	"attributes": {
+		"nombre": { "type": "integer", "default": 2 },
+		"bouton": { "type": "string", "default": "Voir toutes les galeries" }
+	},
+	"supports": { "html": false, "align": [ "wide" ], "spacing": { "margin": true } },
+	"render": "file:./render.php"
+}

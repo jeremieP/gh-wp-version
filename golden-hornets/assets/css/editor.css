@@ -1,0 +1,25 @@
+/**
+ * Ajustements propres à l'éditeur.
+ */
+
+.editor-post-title__input {
+	text-align: start;
+}
+
+/* L'éditeur affiche les blocs dynamiques dans un conteneur : aucun lien n'y est actif. */
+.gh-apercu a {
+	pointer-events: none;
+}
+
+/* Les réponses restent lisibles pendant la rédaction. */
+.block-editor-block-list__layout .wp-block-details > summary {
+	cursor: text;
+}
+
+.screen-reader-text {
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}

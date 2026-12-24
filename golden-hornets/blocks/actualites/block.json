@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "golden-hornets/actualites",
+	"title": "Actualités",
+	"category": "theme",
+	"icon": "megaphone",
+	"description": "Affiche automatiquement les derniers articles, avec le filtre par catégories.",
+	"keywords": [ "articles", "blog", "news" ],
+	"textdomain": "golden-hornets",
+	"attributes": {
+		"nombre": { "type": "integer", "default": 3 },
+		"categorie": { "type": "integer", "default": 0 },
+		"filtre": { "type": "boolean", "default": true },
+		"bouton": { "type": "string", "default": "Lire tous les articles" }
+	},
+	"supports": { "html": false, "align": [ "wide" ], "spacing": { "margin": true } },
+	"render": "file:./render.php"
+}
