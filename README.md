@@ -4,6 +4,8 @@ Le thème se trouve dans le dossier [`golden-hornets/`](golden-hornets). Il ne d
 
 **Prérequis :** WordPress 6.6 ou plus récent, PHP 7.4 ou plus récent.
 
+Le dépôt contient aussi l'extension de consentement aux cookies : [`golden-hornets-cookies/`](golden-hornets-cookies).
+
 ## Installer
 
 1. Compressez le dossier `golden-hornets` en `.zip`, puis envoyez-le dans **Apparence > Thèmes > Ajouter > Téléverser un thème**.

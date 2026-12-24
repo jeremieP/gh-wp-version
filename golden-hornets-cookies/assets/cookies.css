@@ -1,0 +1,473 @@
+/**
+ * Consentement aux cookies, aux couleurs du thème Golden Hornets.
+ * Les couleurs suivent la palette du thème (theme.json).
+ */
+
+:root {
+	--ghc-fond: var(--wp--preset--color--fond, #1c1c1e);
+	--ghc-surface: var(--wp--preset--color--surface, #262628);
+	--ghc-surface-claire: var(--wp--preset--color--surface-claire, #3a3a3d);
+	--ghc-jaune: var(--wp--preset--color--jaune, #fab41f);
+	--ghc-violet: var(--wp--preset--color--violet, #9b6bc2);
+	--ghc-violet-clair: var(--wp--preset--color--violet-clair, #b98fd6);
+	--ghc-titre: var(--wp--preset--color--titre, #ededea);
+	--ghc-texte: var(--wp--preset--color--texte, #fcfcfa);
+	--ghc-gris: var(--wp--preset--color--gris, #9b9b9d);
+	--ghc-sombre: var(--wp--preset--color--sombre, #222222);
+	--ghc-police: var(--wp--preset--font-family--jakarta, system-ui, sans-serif);
+}
+
+:is(.ghc-bandeau, .ghc-fenetre, .ghc-substitut, .ghc-rappel)[hidden] {
+	display: none;
+}
+
+.ghc-masque {
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+:is(.ghc-bandeau, .ghc-fenetre, .ghc-substitut) {
+	box-sizing: border-box;
+	color: var(--ghc-texte);
+	font-family: var(--ghc-police);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+:is(.ghc-bandeau, .ghc-fenetre, .ghc-substitut) p {
+	margin: 0;
+}
+
+.ghc-bandeau a {
+	color: var(--ghc-jaune);
+}
+
+.ghc-bandeau a:hover {
+	color: var(--ghc-violet-clair);
+}
+
+:is(.ghc-bandeau, .ghc-fenetre, .ghc-substitut, .ghc-liste) :focus-visible,
+.ghc-rappel:focus-visible {
+	outline: 2px solid var(--ghc-jaune);
+	outline-offset: 3px;
+}
+
+.ghc-titre {
+	color: var(--ghc-titre);
+	font-size: 1.5rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.34;
+	margin: 0;
+	text-align: start;
+}
+
+/* ---------- Boutons : mêmes formes que les boutons du thème ---------- */
+
+.ghc-boutons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.ghc-bouton {
+	background: var(--ghc-jaune);
+	border: 1px solid var(--ghc-jaune);
+	border-radius: 8px;
+	color: var(--ghc-sombre);
+	cursor: pointer;
+	font: 600 1rem/1.5 var(--ghc-police);
+	padding: 9px 15px;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.ghc-bouton:hover {
+	background: #ffc64d;
+	border-color: #ffc64d;
+}
+
+.ghc-bouton--contour {
+	background: transparent;
+	border-color: var(--ghc-violet);
+	color: var(--ghc-violet-clair);
+}
+
+.ghc-bouton--contour:hover {
+	background: #7d4fa3;
+	border-color: #7d4fa3;
+	color: #fff;
+}
+
+/* ---------- Bandeau ---------- */
+
+.ghc-bandeau {
+	align-items: center;
+	background: var(--ghc-surface);
+	border: 1px solid var(--ghc-surface-claire);
+	border-block-start: 3px solid var(--ghc-jaune);
+	border-radius: 20px;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+	display: flex;
+	gap: 20px 32px;
+	inset: auto 16px 16px;
+	margin-inline: auto;
+	max-height: calc(100dvh - 32px);
+	max-width: 1120px;
+	overflow-y: auto;
+	padding: 24px 28px;
+	position: fixed;
+	z-index: 900;
+}
+
+.ghc-bandeau__texte {
+	flex: 1;
+}
+
+.ghc-bandeau__texte p {
+	margin-block-start: 6px;
+}
+
+.ghc-bandeau .ghc-boutons {
+	flex: none;
+}
+
+/* ---------- Fenêtre de choix ---------- */
+
+.ghc-fenetre {
+	background: var(--ghc-fond);
+	border: 1px solid var(--ghc-surface-claire);
+	border-radius: 20px;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+	margin: auto;
+	max-height: calc(100dvh - 32px);
+	max-width: 680px;
+	overflow: hidden;
+	padding: 0;
+	width: calc(100% - 32px);
+}
+
+.ghc-fenetre::backdrop {
+	background: rgb(18 18 19 / 80%);
+}
+
+.ghc-fenetre form {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	max-height: calc(100dvh - 34px);
+}
+
+.ghc-fenetre__haut {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+	padding: 20px 24px;
+}
+
+.ghc-fermer {
+	align-items: center;
+	background: var(--ghc-surface-claire);
+	border: 0;
+	border-radius: 50%;
+	color: var(--ghc-texte);
+	cursor: pointer;
+	display: flex;
+	flex: none;
+	height: 44px;
+	justify-content: center;
+	padding: 0;
+	width: 44px;
+}
+
+.ghc-fermer:hover {
+	background: var(--ghc-jaune);
+	color: var(--ghc-sombre);
+}
+
+.ghc-fenetre__corps {
+	display: grid;
+	gap: 12px;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 4px 24px 20px;
+}
+
+.ghc-fenetre__bas {
+	border-block-start: 1px solid var(--ghc-surface-claire);
+	padding: 16px 24px;
+}
+
+.ghc-carte {
+	background: var(--ghc-surface);
+	border-radius: 12px;
+	min-width: 0;
+	padding: 18px 20px;
+}
+
+.ghc-carte__haut {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	justify-content: space-between;
+	margin-block-end: 6px;
+}
+
+.ghc-carte__titre {
+	color: var(--ghc-titre);
+	flex: 1;
+	font-size: 1.125rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.5;
+	margin: 0;
+}
+
+.ghc-carte__titre label {
+	cursor: pointer;
+}
+
+.ghc-etiquette {
+	border: 1px solid var(--ghc-jaune);
+	border-radius: 99px;
+	color: var(--ghc-jaune);
+	flex: none;
+	font-size: 0.875rem;
+	padding: 3px 12px;
+}
+
+.ghc-bascule {
+	appearance: none;
+	background: var(--ghc-surface-claire);
+	border: 2px solid var(--ghc-gris);
+	border-radius: 99px;
+	cursor: pointer;
+	flex: none;
+	height: 30px;
+	margin: 0;
+	position: relative;
+	transition: background-color 0.2s, border-color 0.2s;
+	width: 54px;
+}
+
+.ghc-bascule::before {
+	background: var(--ghc-texte);
+	border-radius: 50%;
+	content: "";
+	height: 18px;
+	inset: 4px auto auto 4px;
+	position: absolute;
+	transition: transform 0.2s;
+	width: 18px;
+}
+
+.ghc-bascule:checked {
+	background: var(--ghc-jaune);
+	border-color: var(--ghc-jaune);
+}
+
+.ghc-bascule:checked::before {
+	background: var(--ghc-sombre);
+	transform: translateX(24px);
+}
+
+.ghc-details {
+	margin-block-start: 10px;
+}
+
+.ghc-details summary {
+	color: var(--ghc-violet-clair);
+	cursor: pointer;
+	font-weight: 600;
+	width: fit-content;
+}
+
+/* ---------- Tableau des cookies ---------- */
+
+.ghc-tableau {
+	margin-block: 10px;
+	overflow-x: auto;
+}
+
+.ghc-tableau table {
+	border-collapse: collapse;
+	font-size: 0.875rem;
+	width: 100%;
+}
+
+.ghc-tableau :is(th, td) {
+	border: 0;
+	border-block-end: 1px solid var(--ghc-surface-claire);
+	padding: 8px 12px 8px 0;
+	text-align: start;
+	vertical-align: top;
+}
+
+.ghc-tableau th {
+	color: var(--ghc-titre);
+	font-weight: 600;
+}
+
+.ghc-tableau td:first-child {
+	overflow-wrap: break-word;
+}
+
+.ghc-liste > * + * {
+	margin-block-start: 1rem;
+}
+
+/* ---------- Encart à la place d'un contenu bloqué ---------- */
+
+iframe[data-ghc-src] {
+	display: none !important;
+}
+
+.ghc-substitut {
+	align-items: center;
+	aspect-ratio: 16 / 9;
+	background: var(--ghc-surface);
+	border: 1px solid var(--ghc-surface-claire);
+	border-radius: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	justify-content: center;
+	padding: 24px;
+	text-align: center;
+	width: 100%;
+}
+
+.ghc-substitut p {
+	max-width: 560px;
+}
+
+.ghc-substitut .ghc-substitut__titre {
+	color: var(--ghc-titre);
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.ghc-substitut .ghc-boutons {
+	justify-content: center;
+	margin-block-start: 8px;
+}
+
+/* Le cadre à proportions fixes de WordPress laisse la place à l'encart. */
+.wp-embed-responsive .wp-has-aspect-ratio .wp-block-embed__wrapper:has(> .ghc-substitut)::before {
+	display: none;
+}
+
+/* ---------- Bouton permanent ---------- */
+
+.ghc-rappel {
+	align-items: center;
+	background: var(--ghc-surface);
+	border: 1px solid var(--ghc-gris);
+	border-radius: 50%;
+	bottom: 16px;
+	color: var(--ghc-jaune);
+	cursor: pointer;
+	display: flex;
+	height: 44px;
+	justify-content: center;
+	left: 16px;
+	padding: 0;
+	position: fixed;
+	transition: background-color 0.2s, color 0.2s;
+	width: 44px;
+	z-index: 15;
+}
+
+.ghc-rappel:hover {
+	background: var(--ghc-jaune);
+	border-color: var(--ghc-jaune);
+	color: var(--ghc-sombre);
+}
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 1023px) {
+	.ghc-bandeau {
+		align-items: stretch;
+		flex-direction: column;
+	}
+}
+
+@media (max-width: 599px) {
+	.ghc-bandeau {
+		font-size: 0.9375rem;
+		inset-inline: 10px;
+		inset-block-end: 10px;
+		padding: 18px;
+	}
+
+	.ghc-titre {
+		font-size: 1.25rem;
+	}
+
+	/* Refuser et accepter restent côte à côte, à la même taille. */
+	:is(.ghc-bandeau, .ghc-fenetre__bas) .ghc-bouton {
+		flex: 1 1 calc(50% - 5px);
+		padding-inline: 8px;
+	}
+
+	.ghc-fenetre__haut,
+	.ghc-fenetre__bas {
+		padding-inline: 16px;
+	}
+
+	.ghc-fenetre__corps {
+		padding-inline: 16px;
+	}
+
+	.ghc-substitut {
+		aspect-ratio: auto;
+		padding: 28px 18px;
+	}
+
+	.ghc-tableau thead {
+		clip-path: inset(50%);
+		height: 1px;
+		overflow: hidden;
+		position: absolute;
+		width: 1px;
+	}
+
+	.ghc-tableau tr {
+		border-block-end: 1px solid var(--ghc-surface-claire);
+		display: block;
+		padding-block: 8px;
+	}
+
+	.ghc-tableau td {
+		border: 0;
+		display: block;
+		padding: 2px 0;
+	}
+
+	.ghc-tableau td:not(:first-child)::before {
+		color: var(--ghc-gris);
+		content: attr(data-titre) " : ";
+	}
+
+	.ghc-tableau td:first-child {
+		font-weight: 600;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.ghc-bouton, .ghc-bascule, .ghc-bascule::before, .ghc-rappel) {
+		transition: none;
+	}
+}
+
+@media print {
+	:is(.ghc-bandeau, .ghc-rappel) {
+		display: none;
+	}
+}
