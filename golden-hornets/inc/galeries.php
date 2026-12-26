@@ -40,7 +40,7 @@ function gh_register_galerie() {
 			),
 			'menu_icon'     => 'dashicons-format-gallery',
 			'menu_position' => 6,
-			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'custom-fields' ),
+			'supports'      => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'revisions', 'custom-fields' ),
 			'template'      => array(
 				array(
 					'core/paragraph',
